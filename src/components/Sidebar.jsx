@@ -1,5 +1,5 @@
 
-import { Github, Linkedin, Moon, Sun, User, Rocket, House } from 'lucide-react';
+import { Github, Linkedin, Mail, Moon, Sun, User, Rocket, House } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import './Sidebar.css';
 
@@ -55,6 +55,14 @@ export function Sidebar({ theme, toggleTheme }) {
                 </a>
                 <a href="https://www.linkedin.com/in/wen-jet-nyee/" target="_blank" title="Linkedin" rel="noopener noreferrer" className="social-icon">
                     <Linkedin size={20} />
+                </a>
+                <a
+                    href="mailto:nyeewenjet@gmail.com"
+                    title="Email nyeewenjet@gmail.com"
+                    aria-label="Email nyeewenjet@gmail.com"
+                    className="social-icon"
+                >
+                    <Mail size={20} />
                 </a>
             </div>
 

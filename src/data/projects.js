@@ -9,29 +9,5 @@ export const projects = [
         displayTags: ['AI', 'Collaboration'],
         link: 'https://mock-interview-hub.onrender.com/',
         image: `${base}Codiolive.webp`
-    },
-    {
-        title: 'Cozy Cat',
-        description: 'Meet your AI pet that respond to your commands.',
-        tags: ['Game'],
-        displayTags: ['AI', 'Interactive'],
-        link: 'https://cozycat.lovable.app',
-        image: `${base}Cozycat.webp`
-    },
-    {
-        title: 'Cat Court',
-        description: 'A mini game where a Cat Judge will judge your comments.',
-        tags: ['Game'],
-        displayTags: ['AI', 'Game'],
-        link: 'https://catcourt.lovable.app',
-        image: `${base}Catcourt.webp`
-    },
-    {
-        title: 'Hot Feed',
-        description: 'A reddit trend aggregator.',
-        tags: ['Tool'],
-        displayTags: ['Reddit', 'Aggregator'],
-        link: 'https://hot-feed.lovable.app/',
-        image: `${base}Hotfeed.webp`
     }
 ];
