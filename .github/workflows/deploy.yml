@@ -62,4 +62,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         # The deploy job has only Pages write/id-token permissions above.
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
