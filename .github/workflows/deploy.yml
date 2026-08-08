@@ -41,7 +41,7 @@ jobs:
 
       - name: Setup Pages
         # GitHub Pages deployment actions are limited to the published artifact.
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
         # Artifact upload receives only ./dist from the preceding build.
