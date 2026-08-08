@@ -7,8 +7,6 @@ export function ProjectsSection({ variant = 'default' }) {
     let containerClass = "projects-grid";
     if (variant === 'home-grid') {
         containerClass = "projects-home-grid";
-    } else if (variant === 'horizontal') {
-        containerClass = "projects-horizontal";
     }
 
     const displayProjects = variant === 'home-grid' ? projects.slice(0, 3) : projects;

@@ -5,23 +5,23 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
   build:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        # Major tags are retained here so Dependabot can update action releases;
+        # this workflow has no write access to source contents.
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        # The deployment contract intentionally follows the maintained v4 line.
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -30,18 +30,29 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build
         run: npm run build
 
       - name: Setup Pages
+        # GitHub Pages deployment actions are limited to the published artifact.
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        # Artifact upload receives only ./dist from the preceding build.
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -50,4 +61,5 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        # The deploy job has only Pages write/id-token permissions above.
         uses: actions/deploy-pages@v4

@@ -7,7 +7,7 @@ export function AboutPage() {
     return (
         <div className="page-content about-page">
             <div className="breadcrumb">
-                <Link to="/" className="breadcrumb-link">
+                <Link to="/" className="breadcrumb-link" aria-label="Home">
                     <Home size={16} />
                 </Link>
                 <span className="breadcrumb-separator">›</span>

@@ -16,7 +16,7 @@ export function ProjectsPage() {
     return (
         <div className="page-content projects-page">
             <div className="breadcrumb">
-                <Link to="/" className="breadcrumb-link">
+                <Link to="/" className="breadcrumb-link" aria-label="Home">
                     <Home size={16} />
                 </Link>
                 <span className="breadcrumb-separator">›</span>
@@ -51,7 +51,9 @@ export function ProjectsPage() {
                 </div>
 
                 <div className="projects-grid-2col">
-                    {filteredProjects.map((project, index) => (
+                    {filteredProjects.length === 0 ? (
+                        <p className="projects-empty" role="status">No projects match this filter.</p>
+                    ) : filteredProjects.map((project, index) => (
                         <a
                             href={project.link}
                             key={index}

@@ -8,7 +8,7 @@ export function HomePage() {
     return (
         <div className="page-content home-page">
             <div className="breadcrumb">
-                <Link to="/" className="breadcrumb-link">
+                <Link to="/" className="breadcrumb-link" aria-label="Home">
                     <Home size={16} />
                 </Link>
                 <span className="breadcrumb-separator">›</span>
