@@ -13,7 +13,7 @@ A modern, responsive personal portfolio website built with React and Vite. Featu
 - **Multi-Page Layout** - Home, Projects, and About pages with React Router
 - **Project Showcase** - Display projects with tags, descriptions, and live links
 - **Social Links** - Quick access to LinkedIn, GitHub, and email contact
-- **Static assets** - WebP images are kept in `public/` and served through the configured base path
+- **Static assets** - WebP images are kept in `public/` and served from the root Cloudflare Pages path
 
 ## 🛠️ Tech Stack
 
@@ -110,7 +110,15 @@ Build the production bundle:
 npm run build
 ```
 
-The `dist/` folder contains static files ready for deployment. This repository is configured for the `/portfolio/` base path (Vite and React Router); keep that base in sync when changing the hosting path. GitHub Pages needs a response-header-capable CDN or reverse proxy because it does not apply `public/_headers`.
+The `dist/` folder contains static files ready for deployment. This repository is configured for root hosting on Cloudflare Pages (`/` base path), which also provides the SPA fallback for `/about` and `/projects` when no top-level `404.html` is present.
+
+Cloudflare Pages Git integration should use:
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Production branch: `main`
+
+Each push to `main` runs the GitHub Actions quality checks and triggers the connected Cloudflare Pages deployment.
 
 Run the deployment checks after a production build:
 

@@ -2,8 +2,7 @@
 
 `public/_headers` is the source-of-truth policy for Cloudflare Pages and other
 hosts that support the `_headers` convention. Vite copies it to `dist/_headers`.
-GitHub Pages does not interpret this file, so put the site behind a
-response-header-capable CDN or reverse proxy when publishing there.
+Cloudflare Pages applies it when the `dist/` output is deployed.
 
 The policy is intentionally same-origin: it blocks framing, plugins,
 cross-origin form posts, and unexpected script/connect sources. The current
@@ -46,6 +45,6 @@ Create `vercel.json` with the same policy:
 }
 ```
 
-Do not rely on an HTML meta tag as a substitute for response headers. The
-static fallback is an external same-origin asset so `script-src 'self'` remains
-valid on hosts that enforce this policy.
+Do not rely on an HTML meta tag as a substitute for response headers. Cloudflare
+Pages' native SPA fallback is used for nested routes; no executable `404.html`
+redirect is shipped.

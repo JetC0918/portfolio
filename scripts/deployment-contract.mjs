@@ -5,30 +5,37 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relative) => readFile(path.join(root, relative), 'utf8');
+const exists = async (relative) => {
+  try {
+    await stat(path.join(root, relative));
+    return true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  }
+};
 
 const index = await read('index.html');
-const fallback = await read('public/404.html');
-const fallbackScript = await read('public/spa-redirect.js');
 const headers = await read('public/_headers');
 const main = await read('src/main.jsx');
 const vite = await read('vite.config.js');
+const workflow = await read('.github/workflows/deploy.yml');
 const app = await read('src/App.jsx');
 const projects = await read('src/pages/ProjectsPage.jsx');
 const projectSection = await read('src/sections/ProjectsSection.jsx');
 
-assert.match(vite, /base:\s*['"]\/portfolio\//, 'Vite base must remain /portfolio/');
+assert.match(vite, /base:\s*['"]\/['"]/, 'Vite base must be root-hosted');
 const configuredBase = vite.match(/base:\s*['"]([^'"]+)['"]/)?.[1];
-assert.equal(configuredBase, '/portfolio/', 'Vite base must be explicit');
+assert.equal(configuredBase, '/', 'Vite base must be explicit root path');
 assert.match(index, /src="%BASE_URL%src\/main\.jsx"/, 'entry script must be base-aware');
-const fallbackAsset = fallback.match(/<script\s+src="([^"]+spa-redirect\.js)"><\/script>/)?.[1];
-assert.equal(fallbackAsset, `${configuredBase}spa-redirect.js`, '404 fallback asset must use the configured base');
-assert.doesNotMatch(fallback, /<script>\s*[^<]/, '404 must not contain inline executable script');
-assert.match(fallbackScript, /sessionStorage\.setItem/, 'fallback must preserve recovery state');
-assert.match(fallbackScript, /window\.location\.search/, 'fallback must preserve query state');
-assert.match(fallbackScript, /window\.location\.hash/, 'fallback must preserve hash state');
+assert.equal(await exists('public/404.html'), false, 'Cloudflare Pages must use native SPA fallback');
+assert.equal(await exists('public/spa-redirect.js'), false, 'GitHub Pages redirect script must not ship to Cloudflare');
 assert.match(headers, /script-src 'self'/, 'CSP must permit same-origin fallback asset');
 assert.doesNotMatch(headers, /script-src[^;]*unsafe-inline/, 'CSP must not allow arbitrary inline scripts');
 assert.match(headers, /^\/\*[\s\S]*\n\*\/\s*$/, '_headers must use a complete host policy block');
+assert.match(workflow, /pull_request:/, 'CI must validate pull requests');
+assert.match(workflow, /branches:\s*\[main\]/, 'CI must validate main pushes');
+assert.doesNotMatch(workflow, /deploy-pages|configure-pages|upload-pages-artifact/, 'CI must not deploy GitHub Pages');
 assert.match(main, /restoreRecoveryRoute\(\)/, 'main must consume recovery before mount');
 assert.match(main, /basename=\{BASE_PATH\}/, 'router basename must use configured base');
 assert.match(app, /path="\*"/, 'router must render a wildcard not-found page');
@@ -46,10 +53,10 @@ function restore(base, record) {
   return `${base.replace(/\/$/, '')}${record.path}${search}${hash}`;
 }
 
-assert.equal(restore('/portfolio/', { path: '/about', search: '', hash: '' }), '/portfolio/about');
-assert.equal(restore('/portfolio/', { path: '/projects', search: '?tag=web', hash: '#featured' }), '/portfolio/projects?tag=web#featured');
-assert.equal(restore('/portfolio/', { path: '//evil.example' }), null, 'protocol-relative recovery must be rejected');
-assert.equal(restore('/portfolio/', { path: '/projects', search: 'https://evil.example' }), null, 'untrusted query must be rejected');
+assert.equal(restore('/', { path: '/about', search: '', hash: '' }), '/about');
+assert.equal(restore('/', { path: '/projects', search: '?tag=web', hash: '#featured' }), '/projects?tag=web#featured');
+assert.equal(restore('/', { path: '//evil.example' }), null, 'protocol-relative recovery must be rejected');
+assert.equal(restore('/', { path: '/projects', search: 'https://evil.example' }), null, 'untrusted query must be rejected');
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -84,7 +91,7 @@ if (hasDist) {
   const distFiles = await walk(path.join(root, 'dist'));
   for (const filename of distFiles.filter((file) => /\.html$/.test(file))) {
     const html = await readFile(filename, 'utf8');
-    assert.doesNotMatch(html, /(?:src|href)="\/(?:src|favicon)/, `root-relative production asset in ${path.relative(root, filename)}`);
+    assert.doesNotMatch(html, /(?:src|href)="\/src\//, `development source path in ${path.relative(root, filename)}`);
   }
 }
 

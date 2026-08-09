@@ -5,7 +5,7 @@ function isSafeRoutePart(value, prefix) {
     return value === '' || (typeof value === 'string' && value.startsWith(prefix) && !value.includes('\0'));
 }
 
-/** Read and remove the one-shot GitHub Pages recovery record. */
+/** Read and remove any one-shot legacy recovery record before mounting. */
 export function consumeRecoveryRecord(storage) {
     let source = storage;
     if (!source) {

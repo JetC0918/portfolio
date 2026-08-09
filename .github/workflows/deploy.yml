@@ -1,16 +1,18 @@
-name: Deploy to GitHub Pages
+name: CI
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: "pages"
+  group: "ci-${{ github.workflow }}-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
-  build:
+  quality:
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -41,28 +43,3 @@ jobs:
 
       - name: Verify static deployment contract
         run: npm run test:deployment
-
-      - name: Setup Pages
-        # GitHub Pages deployment actions are limited to the published artifact.
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        # Artifact upload receives only ./dist from the preceding build.
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-
-  deploy:
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        # The deploy job has only Pages write/id-token permissions above.
-        uses: actions/deploy-pages@v4
