@@ -1,47 +1,51 @@
-# Security Headers Configuration for Deployment
+# Security headers and hosting
 
-The checked-in `public/_headers` file is the active Cloudflare Pages policy.
-It is copied into `dist/` by Vite and should be preserved by the deployment
-adapter. GitHub Pages does not interpret `_headers`; when using GitHub Pages,
-put this site behind a reverse proxy/CDN that applies the same policy, or use a
-host that supports response headers.
+`public/_headers` is the source-of-truth policy for Cloudflare Pages and other
+hosts that support the `_headers` convention. Vite copies it to `dist/_headers`.
+GitHub Pages does not interpret this file, so put the site behind a
+response-header-capable CDN or reverse proxy when publishing there.
 
-The policy intentionally blocks framing, plugin content, cross-origin form
-posts, and unexpected script/connect sources. `style-src 'unsafe-inline'` is
-kept for the current static styling strategy; do not add inline scripts or
-third-party script sources without reviewing the CSP.
+The policy is intentionally same-origin: it blocks framing, plugins,
+cross-origin form posts, and unexpected script/connect sources. The current
+CSS build needs `style-src 'unsafe-inline'`; do not add inline scripts or
+third-party script sources without a CSP review.
 
-# For Netlify: Add this to netlify.toml in project root
-# [[headers]]
-#   for = "/*"
-#   [headers.values]
-#     X-Frame-Options = "DENY"
-#     X-Content-Type-Options = "nosniff"
-#     Referrer-Policy = "strict-origin-when-cross-origin"
-#     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+## Netlify
 
-# For Vercel: Add this to vercel.json in project root
-# {
-#   "headers": [
-#     {
-#       "source": "/(.*)",
-#       "headers": [
-#         { "key": "X-Frame-Options", "value": "DENY" },
-#         { "key": "X-Content-Type-Options", "value": "nosniff" },
-#         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-#         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
-#       ]
-#     }
-#   ]
-# }
+Create `netlify.toml` and keep the values aligned with `public/_headers`:
 
-# For Cloudflare Pages, the checked-in `public/_headers` file is the source of truth:
-#
-# /*
-#   X-Content-Type-Options: nosniff
-#   X-Frame-Options: DENY
-#   Referrer-Policy: strict-origin-when-cross-origin
-#   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-#   Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'
-#
-# Do not rely on HTML meta tags as a substitute for response headers.
+```toml
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'"
+```
+
+## Vercel
+
+Create `vercel.json` with the same policy:
+
+```json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'" }
+      ]
+    }
+  ]
+}
+```
+
+Do not rely on an HTML meta tag as a substitute for response headers. The
+static fallback is an external same-origin asset so `script-src 'self'` remains
+valid on hosts that enforce this policy.

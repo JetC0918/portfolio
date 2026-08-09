@@ -13,7 +13,7 @@ A modern, responsive personal portfolio website built with React and Vite. Featu
 - **Multi-Page Layout** - Home, Projects, and About pages with React Router
 - **Project Showcase** - Display projects with tags, descriptions, and live links
 - **Social Links** - Quick access to LinkedIn, GitHub, and email contact
-- **Optimized Assets** - WebP images for fast loading performance
+- **Static assets** - WebP images are kept in `public/` and served through the configured base path
 
 ## 🛠️ Tech Stack
 
@@ -24,7 +24,7 @@ A modern, responsive personal portfolio website built with React and Vite. Featu
 | Routing | React Router DOM 7 |
 | Icons | Lucide React |
 | Styling | Vanilla CSS |
-| Image Optimization | Sharp |
+| Image handling | Checked-in WebP assets |
 
 ## 📁 Project Structure
 
@@ -32,14 +32,13 @@ A modern, responsive personal portfolio website built with React and Vite. Featu
 portfolio/
 ├── public/              # Static assets (images, favicon)
 ├── src/
-│   ├── assets/          # Source assets
-│   ├── components/      # Reusable UI components (Sidebar, ThemeToggle)
+│   ├── components/      # Reusable UI components (Sidebar, ProjectCard)
 │   ├── data/            # Project data and content
 │   ├── pages/           # Page components (Home, Projects, About)
-│   ├── sections/        # Section components (Hero, Projects, Footer)
+│   ├── sections/        # Section components (Hero, Projects)
 │   ├── App.jsx          # Main application component
 │   └── main.jsx         # Application entry point
-├── scripts/             # Build and optimization scripts
+├── scripts/             # Deployment-contract checks
 └── package.json
 ```
 
@@ -47,7 +46,7 @@ portfolio/
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- Node.js 20.19+ (the Vite 7-supported LTS line)
 - npm or yarn
 
 ### Installation
@@ -93,7 +92,7 @@ Edit `src/data/projects.js` to add or modify projects:
     tags: ['Tool'],           // Category tag
     displayTags: ['AI', 'Web'], // Technology tags shown on card
     link: 'https://project-url.com',
-    image: '/project-image.webp'
+    image: `${import.meta.env.BASE_URL}project-image.webp`
 }
 ```
 
@@ -111,7 +110,13 @@ Build the production bundle:
 npm run build
 ```
 
-The `dist/` folder contains the optimized static files ready for deployment to any hosting service (Vercel, Netlify, GitHub Pages, etc.).
+The `dist/` folder contains static files ready for deployment. This repository is configured for the `/portfolio/` base path (Vite and React Router); keep that base in sync when changing the hosting path. GitHub Pages needs a response-header-capable CDN or reverse proxy because it does not apply `public/_headers`.
+
+Run the deployment checks after a production build:
+
+```bash
+npm run test:deployment
+```
 
 ## 👤 Author
 

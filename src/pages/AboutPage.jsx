@@ -17,7 +17,7 @@ export function AboutPage() {
             <section className="section">
                 <section className="section">
                     <div className="about-header">
-                        <h1 className="page-title">About Me</h1>
+                        <h1 className="page-title" data-route-heading tabIndex="-1">About Me</h1>
                         <p className="page-subtitle">Connecting code, creativity, and people.</p>
                     </div>
 

@@ -15,8 +15,10 @@ export function HomePage() {
                 <span className="breadcrumb-current">Overview</span>
             </div>
 
+            <h1 className="page-title home-page-title" data-route-heading tabIndex="-1">Jet — Independent AI Builder</h1>
+
             <HeroSection />
-            <ProjectsSection variant="home-grid" />
+            <ProjectsSection />
         </div>
     );
 }

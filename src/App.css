@@ -9,12 +9,12 @@
   }
 }
 
-/* Helper for MainContent */
 main {
   flex: 1;
   margin-left: 300px;
   padding: 40px 60px;
   max-width: 1000px;
+  min-width: 0;
 }
 
 @media (max-width: 768px) {

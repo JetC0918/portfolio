@@ -1,7 +1,8 @@
-import { Home, Globe } from 'lucide-react';
+import { Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { projects } from '../data/projects';
+import { ProjectCard } from '../components/ProjectCard';
 import '../sections/Sections.css';
 import './ProjectsPage.css';
 
@@ -25,7 +26,7 @@ export function ProjectsPage() {
 
             <section className="section">
                 <div className="about-header">
-                    <h1 className="page-title">My Projects</h1>
+                        <h1 className="page-title" data-route-heading tabIndex="-1">My Projects</h1>
                     <p className="page-subtitle">Make projects, have fun.</p>
                 </div>
 
@@ -33,51 +34,34 @@ export function ProjectsPage() {
                     <button
                         className={`filter-btn ${activeFilter === 'All' ? 'active' : ''}`}
                         onClick={() => setActiveFilter('All')}
+                        aria-pressed={activeFilter === 'All'}
+                        type="button"
                     >
                         All
                     </button>
                     <button
                         className={`filter-btn ${activeFilter === 'Tool' ? 'active' : ''}`}
                         onClick={() => setActiveFilter('Tool')}
+                        aria-pressed={activeFilter === 'Tool'}
+                        type="button"
                     >
                         Tool
                     </button>
                     <button
                         className={`filter-btn ${activeFilter === 'Game' ? 'active' : ''}`}
                         onClick={() => setActiveFilter('Game')}
+                        aria-pressed={activeFilter === 'Game'}
+                        type="button"
                     >
                         Game
                     </button>
                 </div>
 
-                <div className="projects-grid-2col">
+                <div className="projects-grid">
                     {filteredProjects.length === 0 ? (
                         <p className="projects-empty" role="status">No projects match this filter.</p>
-                    ) : filteredProjects.map((project, index) => (
-                        <a
-                            href={project.link}
-                            key={index}
-                            className="project-card"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <img src={project.image} alt={project.title} className="card-image" />
-                            <div className="card-content">
-                                <h3 className="card-title">{project.title}</h3>
-                                <p className="card-description">{project.description}</p>
-                                <div className="card-tags">
-                                    {project.displayTags.map(tag => (
-                                        <span key={tag} className="tag">{tag}</span>
-                                    ))}
-                                </div>
-                                <div className="card-footer">
-                                    <span className="website-badge">
-                                        <Globe size={14} />
-                                        <span>Website</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </a>
+                    ) : filteredProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} context="projects-page" />
                     ))}
                 </div>
             </section>

@@ -8,7 +8,7 @@ export function Sidebar({ theme, toggleTheme }) {
         <aside className="sidebar">
             <div className="profile-section">
                 <img src={`${import.meta.env.BASE_URL}avatar.webp`} alt="Nyee Wen Jet" className="avatar" />
-                <h1 className="name">Nyee Wen Jet</h1>
+                <p className="name" aria-label="Nyee Wen Jet">Nyee Wen Jet</p>
                 <p className="role">Independent AI Builder</p>
                 <div className="quote">
                     <span className="quote-line"></span>
@@ -50,10 +50,10 @@ export function Sidebar({ theme, toggleTheme }) {
             </nav>
 
             <div className="social-links">
-                <a href="https://github.com/JetC0918" target="_blank" title="Github" rel="noopener noreferrer" className="social-icon">
+                <a href="https://github.com/JetC0918" target="_blank" title="GitHub" aria-label="GitHub" rel="noopener noreferrer" className="social-icon">
                     <Github size={20} />
                 </a>
-                <a href="https://www.linkedin.com/in/wen-jet-nyee/" target="_blank" title="Linkedin" rel="noopener noreferrer" className="social-icon">
+                <a href="https://www.linkedin.com/in/wen-jet-nyee/" target="_blank" title="LinkedIn" aria-label="LinkedIn" rel="noopener noreferrer" className="social-icon">
                     <Linkedin size={20} />
                 </a>
                 <a
@@ -66,7 +66,12 @@ export function Sidebar({ theme, toggleTheme }) {
                 </a>
             </div>
 
-            <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+            <button
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                type="button"
+            >
                 {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
 

@@ -126,43 +126,6 @@
     margin-bottom: 20px;
 }
 
-/* Projects Grid (Default/Full) */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
-}
-
-/* Home Page 2-Column Vertical Scroll Grid */
-.projects-home-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* Exactly 2 columns */
-    gap: 24px;
-    max-height: 650px;
-    /* Approximate height for 2 rows + padding */
-    overflow-y: auto;
-    padding-right: 10px;
-    /* Space for scrollbar */
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-color) transparent;
-}
-
-/* Custom scrollbar styling for Webkit */
-.projects-home-grid::-webkit-scrollbar {
-    width: 6px;
-}
-
-.projects-home-grid::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.projects-home-grid::-webkit-scrollbar-thumb {
-    background-color: var(--border-color);
-    border-radius: 3px;
-}
-
-
 .project-card {
     background-color: var(--bg-secondary);
     border-radius: 12px;
@@ -208,12 +171,6 @@
     color: var(--accent-color);
 }
 
-
-.card-image-placeholder {
-    height: 160px;
-    background: linear-gradient(135deg, #333 0%, #222 100%);
-    /* Pattern overlay could go here */
-}
 
 .card-image {
     width: 100%;
@@ -269,11 +226,7 @@
     letter-spacing: 0.5px;
 }
 
-@media (max-width: 768px) {
-    .projects-home-grid {
-        grid-template-columns: 1fr;
-        /* Stack on mobile */
-        max-height: none;
-        /* Let it flow on mobile? Or keep scroll? Assuming flow is better */
-    }
+.home-page-title {
+    margin-top: 36px;
+    margin-bottom: 12px;
 }

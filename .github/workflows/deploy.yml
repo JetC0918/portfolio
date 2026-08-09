@@ -39,6 +39,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify static deployment contract
+        run: npm run test:deployment
+
       - name: Setup Pages
         # GitHub Pages deployment actions are limited to the published artifact.
         uses: actions/configure-pages@v4
