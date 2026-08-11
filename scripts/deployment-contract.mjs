@@ -23,6 +23,7 @@ const workflow = await read('.github/workflows/deploy.yml');
 const app = await read('src/App.jsx');
 const projects = await read('src/pages/ProjectsPage.jsx');
 const projectData = await read('src/data/projects.js');
+const projectCard = await read('src/components/ProjectCard.jsx');
 const projectSection = await read('src/sections/ProjectsSection.jsx');
 
 assert.match(vite, /base:\s*['"]\/['"]/, 'Vite base must be root-hosted');
@@ -50,6 +51,16 @@ assert.match(
   /title: 'Codio Live'[\s\S]*title: 'Sakina'[\s\S]*title: 'Resume Builder'[\s\S]*title: 'HotFeed'/,
   'project cards must preserve the requested priority order',
 );
+for (const repository of [
+  'https://github.com/JetC0918/mock-interview-hub',
+  'https://github.com/JetC0918/hot-feed',
+  'https://github.com/JetC0918/resume-builder',
+  'https://github.com/JetC0918/sakina-01',
+]) {
+  assert.match(projectData, new RegExp(repository.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `missing GitHub repository link for ${repository}`);
+}
+assert.match(projectCard, /href=\{project\.github\}/, 'project cards must render the repository link');
+assert.match(projectCard, /target="_blank"[\s\S]*rel="noopener noreferrer"/, 'GitHub links must open safely in a new tab');
 for (const url of [
   'https://hot-feed.jetnyee.my/',
   'https://resume-builder.jetnyee.my/',

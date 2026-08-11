@@ -8,6 +8,7 @@ export const projects = [
         tags: ['AI', 'Tools'],
         displayTags: ['AI', 'Collaboration'],
         link: 'https://mock-interview-hub.onrender.com/',
+        github: 'https://github.com/JetC0918/mock-interview-hub',
         image: `${base}Codiolive.webp`
     },
     {
@@ -16,6 +17,7 @@ export const projects = [
         tags: ['AI', 'Wellness'],
         displayTags: ['AI', 'Wellness'],
         link: 'https://sakina-app.onrender.com/',
+        github: 'https://github.com/JetC0918/sakina-01',
         image: `${base}Sakina.webp`
     },
     {
@@ -24,6 +26,7 @@ export const projects = [
         tags: ['Tools'],
         displayTags: ['Productivity', 'Career'],
         link: 'https://resume-builder.jetnyee.my/',
+        github: 'https://github.com/JetC0918/resume-builder',
         image: `${base}ResumeBuilder.webp`
     },
     {
@@ -32,6 +35,7 @@ export const projects = [
         tags: ['Tools'],
         displayTags: ['Reddit', 'Discovery'],
         link: 'https://hot-feed.jetnyee.my/',
+        github: 'https://github.com/JetC0918/hot-feed',
         image: `${base}HotFeed.webp`
     }
 ];

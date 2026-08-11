@@ -187,8 +187,46 @@
 }
 
 .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-top: auto;
     padding-top: 16px;
+}
+
+.project-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.website-badge {
+    background-color: #f59e0b;
+    color: #000;
+}
+
+.website-badge:hover,
+.website-badge:focus-visible {
+    background-color: #fbbf24;
+}
+
+.github-badge {
+    background-color: var(--tag-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.github-badge:hover,
+.github-badge:focus-visible {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .card-title {

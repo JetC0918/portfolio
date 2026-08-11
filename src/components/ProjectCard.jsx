@@ -1,18 +1,18 @@
-import { Globe } from 'lucide-react';
+import { Github, Globe } from 'lucide-react';
 
 /**
- * Shared project presentation. Home cards keep the current tab open while
- * the full projects page makes the external destination explicit.
+ * Shared project presentation. Website links preserve their existing page
+ * behavior, while repository links always open safely in a new tab.
  */
 export function ProjectCard({ project, context = 'home' }) {
     const isProjectsPage = context === 'projects-page';
-    const linkProps = isProjectsPage
+    const websiteLinkProps = isProjectsPage
         ? { target: '_blank', rel: 'noopener noreferrer' }
         : {};
     const tags = project.displayTags || project.tags || [];
 
     return (
-        <a href={project.link} className="project-card" {...linkProps}>
+        <article className="project-card">
             <img src={project.image} alt="" className="card-image" />
             <div className="card-content">
                 <h3 className="card-title">{project.title}</h3>
@@ -21,12 +21,27 @@ export function ProjectCard({ project, context = 'home' }) {
                     {tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
                 </div>
                 <div className="card-footer">
-                    <span className="website-badge">
+                    <a
+                        href={project.link}
+                        className="project-action website-badge"
+                        aria-label={`Visit ${project.title} website`}
+                        {...websiteLinkProps}
+                    >
                         <Globe size={14} aria-hidden="true" />
                         <span>Website</span>
-                    </span>
+                    </a>
+                    <a
+                        href={project.github}
+                        className="project-action github-badge"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} source code on GitHub`}
+                    >
+                        <Github size={14} aria-hidden="true" />
+                        <span>GitHub</span>
+                    </a>
                 </div>
             </div>
-        </a>
+        </article>
     );
 }
