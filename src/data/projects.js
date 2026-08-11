@@ -4,10 +4,36 @@ const base = import.meta.env.BASE_URL;
 export const projects = [
     {
         title: 'Codio Live',
-        description: 'Run real-time collaborative coding sessions in your browser with AI Assistant.',
-        tags: ['Tool'],
+        description: 'Run real-time collaborative coding sessions in your browser with an AI assistant.',
+        tags: ['AI', 'Tools'],
         displayTags: ['AI', 'Collaboration'],
         link: 'https://mock-interview-hub.onrender.com/',
         image: `${base}Codiolive.webp`
+    },
+    {
+        title: 'HotFeed',
+        description: 'Browse hot and new posts from any subreddit in a focused, noise-free reader.',
+        tags: ['Tools'],
+        displayTags: ['Reddit', 'Discovery'],
+        link: 'https://hot-feed.jetnyee.my/',
+        image: `${base}HotFeed.webp`
+    },
+    {
+        title: 'Resume Builder',
+        description: 'Build, preview, and export polished resumes in a private browser workspace.',
+        tags: ['Tools'],
+        displayTags: ['Productivity', 'Career'],
+        link: 'https://resume-builder.jetnyee.my/',
+        image: `${base}ResumeBuilder.webp`
+    },
+    {
+        title: 'Sakina',
+        description: 'An AI wellness companion that detects emotional exhaustion and offers timely support.',
+        tags: ['AI', 'Wellness'],
+        displayTags: ['AI', 'Wellness'],
+        link: 'https://sakina-app.onrender.com/',
+        image: `${base}Sakina.webp`
     }
 ];
+
+export const projectFilters = ['All', ...new Set(projects.flatMap((project) => project.tags))];

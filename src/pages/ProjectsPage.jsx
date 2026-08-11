@@ -1,7 +1,7 @@
 import { Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { projects } from '../data/projects';
+import { projectFilters, projects } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import '../sections/Sections.css';
 import './ProjectsPage.css';
@@ -9,10 +9,9 @@ import './ProjectsPage.css';
 export function ProjectsPage() {
     const [activeFilter, setActiveFilter] = useState('All');
 
-    // Filter projects based on active filter
     const filteredProjects = activeFilter === 'All'
         ? projects
-        : projects.filter(project => project.tags.includes(activeFilter));
+        : projects.filter((project) => project.tags.includes(activeFilter));
 
     return (
         <div className="page-content projects-page">
@@ -26,35 +25,22 @@ export function ProjectsPage() {
 
             <section className="section">
                 <div className="about-header">
-                        <h1 className="page-title" data-route-heading tabIndex="-1">My Projects</h1>
+                    <h1 className="page-title" data-route-heading tabIndex="-1">My Projects</h1>
                     <p className="page-subtitle">Make projects, have fun.</p>
                 </div>
 
                 <div className="filter-row">
-                    <button
-                        className={`filter-btn ${activeFilter === 'All' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('All')}
-                        aria-pressed={activeFilter === 'All'}
-                        type="button"
-                    >
-                        All
-                    </button>
-                    <button
-                        className={`filter-btn ${activeFilter === 'Tool' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('Tool')}
-                        aria-pressed={activeFilter === 'Tool'}
-                        type="button"
-                    >
-                        Tool
-                    </button>
-                    <button
-                        className={`filter-btn ${activeFilter === 'Game' ? 'active' : ''}`}
-                        onClick={() => setActiveFilter('Game')}
-                        aria-pressed={activeFilter === 'Game'}
-                        type="button"
-                    >
-                        Game
-                    </button>
+                    {projectFilters.map((filter) => (
+                        <button
+                            key={filter}
+                            className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
+                            onClick={() => setActiveFilter(filter)}
+                            aria-pressed={activeFilter === filter}
+                            type="button"
+                        >
+                            {filter}
+                        </button>
+                    ))}
                 </div>
 
                 <div className="projects-grid">

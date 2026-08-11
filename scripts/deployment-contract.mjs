@@ -22,6 +22,7 @@ const vite = await read('vite.config.js');
 const workflow = await read('.github/workflows/deploy.yml');
 const app = await read('src/App.jsx');
 const projects = await read('src/pages/ProjectsPage.jsx');
+const projectData = await read('src/data/projects.js');
 const projectSection = await read('src/sections/ProjectsSection.jsx');
 
 assert.match(vite, /base:\s*['"]\/['"]/, 'Vite base must be root-hosted');
@@ -41,7 +42,19 @@ assert.match(main, /basename=\{BASE_PATH\}/, 'router basename must use configure
 assert.match(app, /path="\*"/, 'router must render a wildcard not-found page');
 assert.match(app, /document\.title/, 'routes must set document titles');
 assert.match(app, /preventScroll/, 'route changes must focus without a scroll jump');
-assert.match(projects, /aria-pressed=\{activeFilter === 'All'\}/, 'filters must expose pressed state');
+assert.match(projects, /aria-pressed=\{activeFilter === filter\}/, 'filters must expose pressed state');
+assert.match(projects, /projectFilters\.map/, 'project filter buttons must come from project data');
+assert.match(projectData, /export const projectFilters = \['All', \.\.\.new Set\(projects\.flatMap/, 'filter labels must be derived from card categories');
+for (const url of [
+  'https://hot-feed.jetnyee.my/',
+  'https://resume-builder.jetnyee.my/',
+  'https://sakina-app.onrender.com/',
+]) {
+  assert.match(projectData, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `missing project card for ${url}`);
+}
+for (const image of ['HotFeed.webp', 'ResumeBuilder.webp', 'Sakina.webp']) {
+  assert.equal(await exists(`public/${image}`), true, `missing project image ${image}`);
+}
 assert.match(app, /skip-link/, 'application must expose a skip link');
 assert.match(projectSection, /projects\.length > displayProjects\.length/, 'And More must be data-driven');
 
