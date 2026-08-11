@@ -45,6 +45,11 @@ assert.match(app, /preventScroll/, 'route changes must focus without a scroll ju
 assert.match(projects, /aria-pressed=\{activeFilter === filter\}/, 'filters must expose pressed state');
 assert.match(projects, /projectFilters\.map/, 'project filter buttons must come from project data');
 assert.match(projectData, /export const projectFilters = \['All', \.\.\.new Set\(projects\.flatMap/, 'filter labels must be derived from card categories');
+assert.match(
+  projectData,
+  /title: 'Codio Live'[\s\S]*title: 'Sakina'[\s\S]*title: 'Resume Builder'[\s\S]*title: 'HotFeed'/,
+  'project cards must preserve the requested priority order',
+);
 for (const url of [
   'https://hot-feed.jetnyee.my/',
   'https://resume-builder.jetnyee.my/',

@@ -11,12 +11,12 @@ export const projects = [
         image: `${base}Codiolive.webp`
     },
     {
-        title: 'HotFeed',
-        description: 'Browse hot and new posts from any subreddit in a focused, noise-free reader.',
-        tags: ['Tools'],
-        displayTags: ['Reddit', 'Discovery'],
-        link: 'https://hot-feed.jetnyee.my/',
-        image: `${base}HotFeed.webp`
+        title: 'Sakina',
+        description: 'An AI wellness companion that detects emotional exhaustion and offers timely support.',
+        tags: ['AI', 'Wellness'],
+        displayTags: ['AI', 'Wellness'],
+        link: 'https://sakina-app.onrender.com/',
+        image: `${base}Sakina.webp`
     },
     {
         title: 'Resume Builder',
@@ -27,12 +27,12 @@ export const projects = [
         image: `${base}ResumeBuilder.webp`
     },
     {
-        title: 'Sakina',
-        description: 'An AI wellness companion that detects emotional exhaustion and offers timely support.',
-        tags: ['AI', 'Wellness'],
-        displayTags: ['AI', 'Wellness'],
-        link: 'https://sakina-app.onrender.com/',
-        image: `${base}Sakina.webp`
+        title: 'HotFeed',
+        description: 'Browse hot and new posts from any subreddit in a focused, noise-free reader.',
+        tags: ['Tools'],
+        displayTags: ['Reddit', 'Discovery'],
+        link: 'https://hot-feed.jetnyee.my/',
+        image: `${base}HotFeed.webp`
     }
 ];
 
