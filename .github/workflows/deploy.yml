@@ -20,7 +20,7 @@ jobs:
       - name: Checkout
         # Major tags are retained here so Dependabot can update action releases;
         # this workflow has no write access to source contents.
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
         # The deployment contract intentionally follows the maintained v4 line.
